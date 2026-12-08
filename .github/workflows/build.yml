@@ -13,13 +13,14 @@ jobs:
       build_platforms: "linux/amd64,linux/arm64"
       app_name: "gpbackman"
     steps:
-      - name: Set up go 1.25
-        uses: actions/setup-go@v7
-        with:
-          go-version: "1.25"
-        id: go
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+        id: go
 
       - name: Build and test
         run: |
@@ -31,7 +32,7 @@ jobs:
       - name: Run linters
         uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.12.2
+          version: v2.15.0
         env:
           TZ: "Etc/UTC"
 
@@ -161,16 +162,16 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     env: 
-      goreleaser_version: "v2.17.0"
+      goreleaser_version: "v2.20.2"
     steps:
-      - name: Set up go 1.25
-        uses: actions/setup-go@v7
-        with:
-          go-version: "1.25"
-        id: go
-
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+        id: go
 
       - name: Get ref
         id: vars

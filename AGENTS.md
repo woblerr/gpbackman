@@ -37,7 +37,7 @@ Use direct tool commands only when no matching Make target exists.
 - Run lint: `make lint`.
 - Format Go files: `make fmt`.
 
-CI uses Go 1.25, vendored modules, and `TZ=Etc/UTC`.
+CI uses Go 1.27, vendored modules, and `TZ=Etc/UTC`.
 Normal builds use CGO because the project depends on `go-sqlite3`.
 The Makefile test target runs:
 
