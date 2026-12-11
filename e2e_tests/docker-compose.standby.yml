@@ -2,7 +2,7 @@ services:
   ################################################################
   # Prepare infra for some tests.
   minio:
-    image: minio/minio:${IMAGE_TAG_MINIO}
+    image: pgsty/silo:${IMAGE_TAG_SILO}
     container_name: minio
     hostname: minio
     environment:
@@ -24,7 +24,7 @@ services:
       - e2e
 
   prepare_minio:
-    image: minio/mc:${IMAGE_TAG_MINIO_MC}
+    image: pgsty/silo:${IMAGE_TAG_SILO}
     container_name: prepare_minio
     environment:
       - "MINIO_ROOT_USER"
