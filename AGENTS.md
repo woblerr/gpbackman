@@ -16,7 +16,7 @@ CLI behavior is implemented with Cobra under `cmd/`.
 - `gpbckpconfig/` contains gpbackup history structs, SQLite/history helpers,
   file utilities, and Greenplum cluster queries.
 - `textmsg/` centralizes user-facing error, info, and warning text.
-- `e2e_tests/` contains Docker Compose based Greenplum/MinIO end-to-end tests.
+- `e2e_tests/` contains Docker Compose based Greenplum/Silo end-to-end tests.
 - `docker_files/` contains container entrypoint logic.
 - `vendor/` is committed dependency source; do not edit vendored files by hand.
 
@@ -88,7 +88,7 @@ Stop and remove e2e containers and volumes with:
 make test-e2e-down
 ```
 
-E2E uses Docker Compose, Greenplum, MinIO, and destructive `docker compose down -v`.
+E2E uses Docker Compose, Greenplum, Silo, and destructive `docker compose down -v`.
 Do not run e2e tests unless the user explicitly requests or approves them.
 
 Keep e2e shell scripts simple and close to the existing style.

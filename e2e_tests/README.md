@@ -7,7 +7,8 @@ The e2e suite uses two Docker Compose fixtures.
 - `docker-compose.standby.yml` runs a standby-aware Greenplum fixture.
   It is used by `backup-delete`, `backup-clean`, `history-clean`, and `history-sync`.
 
-Both fixtures include [minio/minio](https://hub.docker.com/r/minio/minio) and [minio/mc](https://hub.docker.com/r/minio/mc) containers for S3-compatible backup storage.
+Both fixtures use [Silo](https://hub.docker.com/r/pgsty/silo) for S3-compatible backup storage at `minio:9000`.
+The `prepare_minio` service uses the same image and its bundled `mc` to create the test bucket and user.
 The `gpbackman-export` container copies the built `gpbackman` binary to the shared `gpbackman_bin` volume.
 
 The Greenplum fixtures use the [docker-greenplum image](https://github.com/woblerr/docker-greenplum).
