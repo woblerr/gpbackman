@@ -1,6 +1,6 @@
 module github.com/woblerr/gpbackman
 
-go 1.25.0
+go 1.27
 
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.0

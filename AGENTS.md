@@ -37,7 +37,7 @@ Use direct tool commands only when no matching Make target exists.
 - Run lint: `make lint`.
 - Format Go files: `make fmt`.
 
-CI uses Go 1.25, vendored modules, and `TZ=Etc/UTC`.
+CI uses Go 1.27, vendored modules, and `TZ=Etc/UTC`.
 Normal builds use CGO because the project depends on `go-sqlite3`.
 The Makefile test target runs:
 
@@ -113,7 +113,7 @@ Do not remove no-op or regression e2e cases without an explicit decision.
 - Use existing package-level test seams such as `execCommand`, `execOSExit`,
   and standby-sync hooks instead of introducing broad new abstractions.
 - Do not introduce `testify` or another test framework just because another project uses it.
-- For dependency changes, update `go.mod` and `go.sum`, then regenerate `vendor/` with `go mod vendor`.
+- Whenever `go.mod` changes, including Go version bumps, run `go mod tidy` followed by `go mod vendor`.
   Do not hand-edit vendored code.
 
 ## Runtime and Safety Rules
